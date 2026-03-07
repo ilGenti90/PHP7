@@ -1,22 +1,30 @@
 <?php
 
-// LUNGHEZZA
 function checkLenght($psw) {
-    return strlen($psw) >= 8;
+   if (strlen($psw) >= 8) {
+       return true;
+   }
+   return false;
 }
 
-// NUMERI
 function checkNumber($psw) {
-    return preg_match('/[0-9]/', $psw);
+    for ($i = 0; $i < strlen($psw); $i++) {
+        if (is_numeric($psw[$i])) {
+            return true;
+        }
+    }
+    return false;
 }
 
-// MAIUSCOLA
 function checkUpper($psw) {
-    // Controlla se c'è almeno una lettera maiuscola
-    return preg_match('/[A-Z]/', $psw);
+    for ($i = 0; $i < strlen($psw); $i++) {
+        if (ctype_upper($psw[$i])) {
+            return true;
+        }
+    }
+    return false;
 }
 
-// CARATTERI SPECIALI
 function checkSpecial($psw) {
     $specialChars = ['!', '@', '?', '#', '$', '&'];
     for ($i = 0; $i < strlen($psw); $i++) {
@@ -26,18 +34,6 @@ function checkSpecial($psw) {
     }
     return false;
 }
-
-// // RISULTATO
-// function result($string) {
-//     if (checkLenght($string) && checkNumber($string) && checkUpper($string) && checkSpecial($string)) {
-//         echo "La psw è valida \n";
-//         return true;
-//     }
-    
-//     echo "La psw non è valida. Deve contenere almeno 8 caratteri, un numero, una maiuscola e un carattere speciale (!@?#$&) \n";
-//     return false;
-// };
-
 
 // NUOVA FUNZIONE RISULTATO
 
@@ -62,10 +58,10 @@ function result($string) {
 
     // Valutazione finale
     if (empty($errors)) {
-        echo "\n✅ Password valida!\n";
+        echo "Password valida!\n";
         return true;
     } else {
-        echo "\n❌ Password non valida. Requisiti mancanti:\n";
+        echo "Password non valida. Requisiti mancanti:\n";
         foreach ($errors as $error) {
             echo $error . "\n";
         }
